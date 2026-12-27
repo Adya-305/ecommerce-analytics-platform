@@ -1,7 +1,10 @@
 venv/
 data/raw/
+data/processed/
 data/*.duckdb
+dashboard/data/
 __pycache__/
 .ipynb_checkpoints/
 reports/quality_output.txt
 reports/kpi_output.txt
+reports/repeat_output.txt
