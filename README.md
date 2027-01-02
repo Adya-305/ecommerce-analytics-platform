@@ -22,6 +22,7 @@ Window: Jan 2017 to Aug 2018, delivered orders. All relationships are associatio
 ![Delivery and reviews](reports/dashboard_page3.png)
 
 ## Architecture
+```mermaid
 flowchart LR
   A[Raw CSVs] --> B[DuckDB] --> C[SQL cleaning and analysis]
   C --> D[Python: EDA, RFM, models]
@@ -29,6 +30,7 @@ flowchart LR
   D --> E
   E --> G[App database] --> H[Streamlit app]
   I[Gemini API] --> H
+```
 
 ## How to run
 1. Download the Olist dataset from Kaggle and put the 9 CSVs in `data/raw/`.
