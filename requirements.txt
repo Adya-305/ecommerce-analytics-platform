@@ -12,3 +12,4 @@ duckdb
 jupyter
 streamlit
 plotly
+google-genai
