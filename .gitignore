@@ -8,3 +8,4 @@ __pycache__/
 reports/quality_output.txt
 reports/kpi_output.txt
 reports/repeat_output.txt
+.streamlit/secrets.toml
