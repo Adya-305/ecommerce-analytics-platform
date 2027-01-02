@@ -2,6 +2,10 @@
 
 End-to-end analysis of the public Olist Brazilian e-commerce dataset (about 100K orders, 2016 to 2018, 9 related tables): SQL cleaning, customer segmentation, a repeat-purchase model and a Power BI dashboard.
 
+**Live app:** [Ask the data a question](https://ecommerce-analytics-platform-xxepgsh5rvzrv4s4jbevlh.streamlit.app/)
+
+The app turns a plain-English question into SQL with Gemini, shows the query, and runs it read-only.
+
 ## Key findings
 Window: Jan 2017 to Aug 2018, delivered orders. All relationships are associations, not proof of cause.
 
@@ -56,5 +60,7 @@ python build_tables.py sql/09_build_model_data.sql
 - [x] Data cleaning and SQL analysis
 - [x] Segmentation and repeat-purchase model
 - [x] Power BI dashboard (3 pages)
-- [ ] Natural-language SQL app (Streamlit)
-- [ ] Deployment
+- [x] Natural-language SQL app (Streamlit)
+- [x] Deployment
+
+Data: Brazilian E-Commerce Public Dataset by Olist (Kaggle), CC BY-NC-SA 4.0.
