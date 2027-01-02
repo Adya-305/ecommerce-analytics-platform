@@ -22,13 +22,13 @@ Window: Jan 2017 to Aug 2018, delivered orders. All relationships are associatio
 ![Delivery and reviews](reports/dashboard_page3.png)
 
 ## Architecture
-```mermaid
 flowchart LR
   A[Raw CSVs] --> B[DuckDB] --> C[SQL cleaning and analysis]
   C --> D[Python: EDA, RFM, models]
   C --> E[Exports] --> F[Power BI]
   D --> E
-```
+  E --> G[App database] --> H[Streamlit app]
+  I[Gemini API] --> H
 
 ## How to run
 1. Download the Olist dataset from Kaggle and put the 9 CSVs in `data/raw/`.
@@ -49,6 +49,13 @@ python build_tables.py sql/09_build_model_data.sql
 - **Customer:** `customer_unique_id`.
 - **Repeat purchase:** a new order after the first delivery and within 90 days of it.
 - **RFM frequency:** distinct purchase days (1, 2, 3+).
+
+## Run the app locally
+1. Complete the steps above, then run `python app/build_app_db.py`.
+2. Create `.streamlit/secrets.toml` containing `GEMINI_API_KEY = "your-key"` (never commit it).
+3. Run `streamlit run app/streamlit_app.py`.
+
+Only your question and the table descriptions are sent to Google, not the data rows.
 
 ## Limitations
 - Seller, product quality and customer city are not controlled for.
